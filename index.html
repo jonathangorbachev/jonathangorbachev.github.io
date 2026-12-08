@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jonathan Gorbachev</title>
+  <meta name="description" content="Jonathan Gorbachev, fourth-year Computer Science student at Carleton University, CTO and co-founder of 9D Labs.">
+  <style>
+    :root {
+      --bg: #f0fbf4;
+      --bg: oklch(98.2% 0.016 156);
+      --surface: #e4f5ea;
+      --surface: oklch(95.5% 0.02 156);
+      --ink: #17241d;
+      --ink: oklch(23% 0.018 158);
+      --ink-muted: #496052;
+      --ink-muted: oklch(45% 0.026 158);
+      --border: #cfe4d7;
+      --border: oklch(89% 0.022 156);
+      --photo-edge: rgba(23, 54, 38, 0.08);
+      --accent: #1e6249;
+      --accent: oklch(42% 0.084 158);
+      --accent-hover: #533a7b;
+      --accent-hover: oklch(42% 0.1 298);
+      --selection-bg: #ebe0fc;
+      --selection-bg: oklch(91% 0.058 300);
+      --selection-ink: #261b38;
+      --selection-ink: oklch(24% 0.055 298);
+      --gap: 10px;
+      --radius: 6px;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    ::selection {
+      background-color: var(--selection-bg);
+      color: var(--selection-ink);
+    }
+
+    ::-moz-selection {
+      background-color: var(--selection-bg);
+      color: var(--selection-ink);
+    }
+
+    html {
+      background-color: var(--bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 1rem;
+      line-height: 1.65;
+    }
+
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: clamp(2.75rem, 7vw, 5.25rem) clamp(1.25rem, 4vw, 2.5rem) clamp(4rem, 9vw, 6.5rem);
+    }
+
+    /* Intro: bio + main portrait */
+    .intro {
+      display: grid;
+      grid-template-columns: minmax(0, 1.38fr) minmax(240px, 0.82fr);
+      gap: clamp(2rem, 5vw, 4.25rem);
+      align-items: center;
+    }
+
+    .intro-text {
+      max-width: 58ch;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.12;
+      color: var(--ink);
+    }
+
+    .role {
+      margin: 0.45rem 0 0;
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      letter-spacing: 0.005em;
+    }
+
+    .bio {
+      margin-top: 1.75rem;
+    }
+
+    .bio p {
+      margin: 0 0 1.1rem;
+    }
+
+    .bio p:last-child {
+      margin-bottom: 0;
+    }
+
+    .contact {
+      margin-top: 1.85rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.45rem 0.65rem;
+      font-size: 0.975rem;
+    }
+
+    .contact-label {
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .bio a,
+    .contact a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-decoration-color: color-mix(in oklch, var(--accent) 35%, transparent);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.22em;
+      transition: color 0.2s var(--ease-out), text-decoration-color 0.2s var(--ease-out);
+    }
+
+    .bio a:hover,
+    .bio a:focus-visible,
+    .contact a:hover,
+    .contact a:focus-visible {
+      color: var(--accent-hover);
+      text-decoration-color: var(--accent-hover);
+    }
+
+    .bio a:focus-visible,
+    .contact a:focus-visible,
+    .photo-link:focus-visible,
+    .lightbox-close:focus-visible {
+      outline: 2px solid var(--accent-hover);
+      outline-offset: 3px;
+      border-radius: 3px;
+    }
+
+    .portrait-frame {
+      margin: 0;
+    }
+
+    .portrait-link {
+      display: block;
+      position: relative;
+      aspect-ratio: 27 / 32;
+      overflow: hidden;
+      border-radius: var(--radius);
+      background-color: var(--surface);
+      border: 1px solid var(--photo-edge);
+      box-shadow: 0 20px 44px -26px rgba(23, 54, 38, 0.24);
+    }
+
+    .portrait-link img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 60%;
+      transition: transform 0.55s var(--ease-out);
+    }
+
+    .portrait-link:hover img {
+      transform: scale(1.018);
+    }
+
+    /* Collage section */
+    .collage-section {
+      margin-top: clamp(3.25rem, 7vw, 5rem);
+      padding-top: clamp(2.25rem, 5vw, 3.25rem);
+      border-top: 1px solid var(--border);
+    }
+
+    .collage {
+      display: flex;
+      flex-direction: column;
+      gap: var(--gap);
+    }
+
+    .collage-row {
+      display: flex;
+      gap: var(--gap);
+    }
+
+    .photo-link {
+      display: block;
+      flex: var(--r) 1 0%;
+      min-width: 0;
+      aspect-ratio: var(--r);
+      overflow: hidden;
+      border-radius: var(--radius);
+      background-color: var(--surface);
+      border: 1px solid var(--photo-edge);
+      text-decoration: none;
+    }
+
+    .photo-link img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.55s var(--ease-out);
+    }
+
+    .photo-link:hover img {
+      transform: scale(1.022);
+    }
+
+    /* Pure CSS :target lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(1rem, 4vw, 2.5rem);
+      background-color: rgba(20, 31, 25, 0.82);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s var(--ease-out);
+    }
+
+    .lightbox:target {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .lightbox-backdrop {
+      position: absolute;
+      inset: 0;
+    }
+
+    .lightbox-figure {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      max-width: min(92vw, 1100px);
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.65rem;
+    }
+
+    .lightbox-figure img {
+      display: block;
+      max-width: 100%;
+      max-height: calc(88vh - 2.5rem);
+      width: auto;
+      height: auto;
+      border-radius: var(--radius);
+      background-color: var(--surface);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    .lightbox-close {
+      color: var(--bg);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background-color: rgba(244, 252, 247, 0.14);
+      border: 1px solid rgba(244, 252, 247, 0.28);
+      transition: background-color 0.2s var(--ease-out);
+    }
+
+    .lightbox-close:hover {
+      background-color: rgba(244, 252, 247, 0.24);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 760px) {
+      .intro {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2rem;
+      }
+
+      .portrait-frame {
+        max-width: 340px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .portrait-frame {
+        max-width: 100%;
+      }
+
+      .collage-row {
+        flex-direction: column;
+      }
+
+      .photo-link {
+        flex: none;
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .portrait-link img,
+      .photo-link img,
+      .lightbox,
+      .bio a,
+      .contact a {
+        transition: none;
+      }
+
+      .portrait-link:hover img,
+      .photo-link:hover img {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main id="top">
+    <header class="intro">
+      <div class="intro-text">
+        <h1>Jonathan Gorbachev</h1>
+        <p class="role">Undergraduate Student, Carleton University</p>
+
+        <div class="bio">
+          <p>
+            Hello! I'm a fourth-year Undergraduate student in Computer Science at Carleton University. I am the CTO and co-founder of <a href="https://www.9dlabs.xyz/" target="_blank" rel="noopener noreferrer">9D Labs</a>, where I research mechanistic interpretability and safety for LLMs. I was previously a Software Engineer intern at Coinbase and Capital One. I am most interested in the impacts Reinforcement Learning has on a model's behaviour, AI safety, and Graph Neural Networks.
+          </p>
+          <p>
+            I enjoy cycling when there is no snow, speedcubing, and going to the gym :)
+          </p>
+        </div>
+
+        <p class="contact">
+          <span class="contact-label">Email</span>
+          <a href="mailto:jonathangorbachev@cmail.carleton.ca">jonathangorbachev@cmail.carleton.ca</a>
+        </p>
+      </div>
+
+      <figure class="portrait-frame">
+        <a class="portrait-link" href="#photo-main">
+          <img
+            src="IMG_4016.jpg"
+            width="2268"
+            height="4032"
+            fetchpriority="high"
+          >
+        </a>
+      </figure>
+    </header>
+
+    <section class="collage-section" id="photos" aria-label="Photo collage">
+      <div class="collage">
+        <!-- Row 1: 4:3 + 3:4 -->
+        <div class="collage-row">
+          <a class="photo-link" style="--r: 1.3333" href="#photo-1">
+            <img
+              src="IMG_8264.JPG"
+              width="4032"
+              height="3024"
+              loading="lazy"
+            >
+          </a>
+          <a class="photo-link" style="--r: 0.75" href="#photo-2">
+            <img
+              src="CF4913C4-2C60-4D6E-8F9B-337F5390D375_1_105_c.jpeg"
+              width="768"
+              height="1024"
+              loading="lazy"
+            >
+          </a>
+        </div>
+
+        <!-- Row 2: 3:4 + 16:9 + 3:4 -->
+        <div class="collage-row">
+          <a class="photo-link" style="--r: 0.75" href="#photo-3">
+            <img
+              src="01BFB2BF-AAAF-4B0C-968C-8D5EB9BBFDC0_1_105_c.jpeg"
+              width="768"
+              height="1024"
+              loading="lazy"
+            >
+          </a>
+          <a class="photo-link" style="--r: 1.7729" href="#photo-4">
+            <img
+              src="87E9119D-110E-430E-A2FB-CE6013ADF01F.jpeg"
+              width="1179"
+              height="665"
+              loading="lazy"
+            >
+          </a>
+          <a class="photo-link" style="--r: 0.75" href="#photo-5">
+            <img
+              src="IMG_0635.JPG"
+              width="3024"
+              height="4032"
+              loading="lazy"
+            >
+          </a>
+        </div>
+
+        <!-- Row 3: ~16:9 + 4:3 -->
+        <div class="collage-row">
+          <a class="photo-link" style="--r: 1.8281" href="#photo-6">
+            <img
+              src="IMG_6634.jpg"
+              width="1170"
+              height="640"
+              loading="lazy"
+            >
+          </a>
+          <a class="photo-link" style="--r: 1.3333" href="#photo-7">
+            <img
+              src="IMG_6649.jpg"
+              width="4032"
+              height="3024"
+              loading="lazy"
+            >
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pure CSS Lightboxes -->
+  <div class="lightbox" id="photo-main">
+    <a class="lightbox-backdrop" href="#top" aria-label="Close photo"></a>
+    <figure class="lightbox-figure">
+      <a class="lightbox-close" href="#top">Close</a>
+      <img src="IMG_4016.jpg">
+    </figure>
+  </div>
+
+  <div class="lightbox" id="photo-1">
+    <a class="lightbox-backdrop" href="#photos" aria-label="Close photo"></a>
+    <figure class="lightbox-figure">
+      <a class="lightbox-close" href="#photos">Close</a>
+      <img src="IMG_8264.JPG">
+    </figure>
+  </div>
+
+  <div class="lightbox" id="photo-2">
+    <a class="lightbox-backdrop" href="#photos" aria-label="Close photo"></a>
+    <figure class="lightbox-figure">
+      <a class="lightbox-close" href="#photos">Close</a>
+      <img src="CF4913C4-2C60-4D6E-8F9B-337F5390D375_1_105_c.jpeg">
+    </figure>
+  </div>
+
+  <div class="lightbox" id="photo-3">
+    <a class="lightbox-backdrop" href="#photos" aria-label="Close photo"></a>
+    <figure class="lightbox-figure">
+      <a class="lightbox-close" href="#photos">Close</a>
+      <img src="01BFB2BF-AAAF-4B0C-968C-8D5EB9BBFDC0_1_105_c.jpeg">
+    </figure>
+  </div>
+
+  <div class="lightbox" id="photo-4">
+    <a class="lightbox-backdrop" href="#photos" aria-label="Close photo"></a>
+    <figure class="lightbox-figure">
+      <a class="lightbox-close" href="#photos">Close</a>
+      <img src="87E9119D-110E-430E-A2FB-CE6013ADF01F.jpeg">
+    </figure>
+  </div>
+
+  <div class="lightbox" id="photo-5">
+    <a class="lightbox-backdrop" href="#photos" aria-label="Close photo"></a>
+    <figure class="lightbox-figure">
+      <a class="lightbox-close" href="#photos">Close</a>
+      <img src="IMG_0635.JPG">
+    </figure>
+  </div>
+
+  <div class="lightbox" id="photo-6">
+    <a class="lightbox-backdrop" href="#photos" aria-label="Close photo"></a>
+    <figure class="lightbox-figure">
+      <a class="lightbox-close" href="#photos">Close</a>
+      <img src="IMG_6634.jpg">
+    </figure>
+  </div>
+
+  <div class="lightbox" id="photo-7">
+    <a class="lightbox-backdrop" href="#photos" aria-label="Close photo"></a>
+    <figure class="lightbox-figure">
+      <a class="lightbox-close" href="#photos">Close</a>
+      <img src="IMG_6649.jpg">
+    </figure>
+  </div>
+</body>
+</html>
