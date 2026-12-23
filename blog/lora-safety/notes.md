@@ -34,3 +34,11 @@ I started with comparing the full param RL run against the base Inkling model ac
 
 We now have *where* the weight changes went, so of course the next course of action is to find how verbose and aligned these weight changes are. This diverges into three spectral questions of: *what independent directions did the updates use*, *were they low or high rank*, and *does online RL, self-MLR, and static SFT push weights into the same subspaces or different ones? how much do those subspaces overlap with the base models own?*. 
 
+For our full RL run where we utilized all the experts, the training shifted 1,222 ranks per expert matrix to learn nuanced and context-sensitive honesty, but of course the rank-32 LoRA adapter shifted just 32. It had a stable rank of 3.6 meaning almost all of its changes were forced into 3-4 dominant ranks. So instead of Thinky actually learning, the few large ranks simply ameliorate this type of shortcut where it began to be evasive and refuse more often.
+
+(visual showing how broad safety alignment is genuinely high-dimensional via 32 LoRA missing out on 85.5% of updates).
+
+When comparing the full Online RL vs Chronological Self-MLR, we see that the top 16 update directions inside the 3,072 MoE experts where 93.1% of the weight change happened, only 11% overlapped! Self-MLR was actually more geometrically closer to Static SFT with a 19% overlap than to Online RL, despite behaving like Online RL on every safety test (sidenote of what safety tests). 
+
+So there is no notion of a circuit just for safety existing, at least within Thinky, becaseu different high dim paths through the experts converge to the same safe and durable external behaviour.
+
