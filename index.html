@@ -113,12 +113,16 @@
     }
 
     .contact {
-      margin-top: 1.85rem;
+      margin: 1.85rem 0 0;
       display: flex;
       flex-wrap: wrap;
       align-items: baseline;
       gap: 0.45rem 0.65rem;
       font-size: 0.975rem;
+    }
+
+    .contact + .contact {
+      margin-top: 0.55rem;
     }
 
     .contact-label {
@@ -345,6 +349,10 @@
             I enjoy cycling when there is no snow, speedcubing, and going to the gym :)
           </p>
         </div>
+
+        <p class="contact">
+          <a href="blog/">Independent research and collected discourses</a>
+        </p>
 
         <p class="contact">
           <span class="contact-label">Email</span>

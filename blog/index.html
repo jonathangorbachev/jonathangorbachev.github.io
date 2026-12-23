@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>blog</title>
+  <style>
+    :root {
+      --bg: #f0fbf4;
+      --bg: oklch(98.2% 0.016 156);
+      --ink: #17241d;
+      --ink: oklch(23% 0.018 158);
+      --ink-muted: #496052;
+      --ink-muted: oklch(45% 0.026 158);
+      --accent: #1e6249;
+      --accent: oklch(42% 0.084 158);
+      --accent-hover: #533a7b;
+      --accent-hover: oklch(42% 0.1 298);
+      --selection-bg: #ebe0fc;
+      --selection-bg: oklch(91% 0.058 300);
+      --selection-ink: #261b38;
+      --selection-ink: oklch(24% 0.055 298);
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    ::selection {
+      background-color: var(--selection-bg);
+      color: var(--selection-ink);
+    }
+
+    ::-moz-selection {
+      background-color: var(--selection-bg);
+      color: var(--selection-ink);
+    }
+
+    html {
+      background-color: var(--bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 1rem;
+      line-height: 1.65;
+    }
+
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: clamp(2.75rem, 7vw, 5.25rem) clamp(1.25rem, 4vw, 2.5rem) clamp(4rem, 9vw, 6.5rem);
+    }
+
+    h1 {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.12;
+      color: var(--ink);
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-decoration-color: color-mix(in oklch, var(--accent) 35%, transparent);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.22em;
+      transition: color 0.2s var(--ease-out), text-decoration-color 0.2s var(--ease-out);
+    }
+
+    a:hover,
+    a:focus-visible {
+      color: var(--accent-hover);
+      text-decoration-color: var(--accent-hover);
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--accent-hover);
+      outline-offset: 3px;
+      border-radius: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      a {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>blog</h1>
+  </main>
+</body>
+</html>
